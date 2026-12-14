@@ -26,6 +26,11 @@ const privacySections = [
       'The website may use third-party services for hosting, analytics, advertising, embedded content, or game delivery. These providers may process information according to their own privacy policies and terms.',
   },
   {
+    title: 'Advertising cookies (Google AdSense)',
+    body:
+      'This website may display ads served by Google AdSense. Google uses cookies to serve ads based on a user\'s visits to this and other websites. Users may opt out of personalized advertising by visiting Google Ads Settings (adssettings.google.com). Third-party vendors, including Google, use cookies to serve ads based on prior visits to this website or other websites.',
+  },
+  {
     title: 'Data retention',
     body:
       'Information is retained only as long as reasonably necessary for operational, legal, security, or support purposes. Retention periods may vary depending on the type of information and the reason it is processed.',
