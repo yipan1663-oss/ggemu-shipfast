@@ -334,6 +334,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               >
                 {t.termsOfService}
               </Link>
+              <Link
+                className="link-hover link"
+                params={{ locale }}
+                to="/$locale/contact"
+              >
+                {t.contact}
+              </Link>
             </div>
           </nav>
         </div>
