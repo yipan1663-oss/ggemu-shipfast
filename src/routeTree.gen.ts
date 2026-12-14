@@ -24,6 +24,7 @@ import { Route as LocalePrivacyPolicyRouteImport } from './routes/$locale.privac
 import { Route as LocalePlayMyRomRouteImport } from './routes/$locale.play-my-rom'
 import { Route as LocaleLiveRouteImport } from './routes/$locale.live'
 import { Route as LocaleDealsRouteImport } from './routes/$locale.deals'
+import { Route as LocaleContactRouteImport } from './routes/$locale.contact'
 import { Route as LocaleBlogRouteImport } from './routes/$locale.blog'
 import { Route as LocaleAboutRouteImport } from './routes/$locale.about'
 import { Route as GamesGameIdPlayRouteImport } from './routes/games/$gameId/play'
@@ -110,6 +111,11 @@ const LocaleDealsRoute = LocaleDealsRouteImport.update({
   path: '/deals',
   getParentRoute: () => LocaleRoute,
 } as any)
+const LocaleContactRoute = LocaleContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => LocaleRoute,
+} as any)
 const LocaleBlogRoute = LocaleBlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/x': typeof XRoute
   '/$locale/about': typeof LocaleAboutRoute
   '/$locale/blog': typeof LocaleBlogRouteWithChildren
+  '/$locale/contact': typeof LocaleContactRoute
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/live': typeof LocaleLiveRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/x': typeof XRoute
   '/$locale/about': typeof LocaleAboutRoute
   '/$locale/blog': typeof LocaleBlogRouteWithChildren
+  '/$locale/contact': typeof LocaleContactRoute
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/live': typeof LocaleLiveRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/x': typeof XRoute
   '/$locale/about': typeof LocaleAboutRoute
   '/$locale/blog': typeof LocaleBlogRouteWithChildren
+  '/$locale/contact': typeof LocaleContactRoute
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/live': typeof LocaleLiveRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
@@ -257,6 +266,7 @@ export interface FileRouteTypes {
     | '/x'
     | '/$locale/about'
     | '/$locale/blog'
+    | '/$locale/contact'
     | '/$locale/deals'
     | '/$locale/live'
     | '/$locale/play-my-rom'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/x'
     | '/$locale/about'
     | '/$locale/blog'
+    | '/$locale/contact'
     | '/$locale/deals'
     | '/$locale/live'
     | '/$locale/play-my-rom'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/x'
     | '/$locale/about'
     | '/$locale/blog'
+    | '/$locale/contact'
     | '/$locale/deals'
     | '/$locale/live'
     | '/$locale/play-my-rom'
@@ -450,6 +462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleDealsRouteImport
       parentRoute: typeof LocaleRoute
     }
+    '/$locale/contact': {
+      id: '/$locale/contact'
+      path: '/contact'
+      fullPath: '/$locale/contact'
+      preLoaderRoute: typeof LocaleContactRouteImport
+      parentRoute: typeof LocaleRoute
+    }
     '/$locale/blog': {
       id: '/$locale/blog'
       path: '/blog'
@@ -551,6 +570,7 @@ const LocaleGamesGameIdRouteWithChildren =
 interface LocaleRouteChildren {
   LocaleAboutRoute: typeof LocaleAboutRoute
   LocaleBlogRoute: typeof LocaleBlogRouteWithChildren
+  LocaleContactRoute: typeof LocaleContactRoute
   LocaleDealsRoute: typeof LocaleDealsRoute
   LocaleLiveRoute: typeof LocaleLiveRoute
   LocalePlayMyRomRoute: typeof LocalePlayMyRomRoute
@@ -564,6 +584,7 @@ interface LocaleRouteChildren {
 const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleAboutRoute: LocaleAboutRoute,
   LocaleBlogRoute: LocaleBlogRouteWithChildren,
+  LocaleContactRoute: LocaleContactRoute,
   LocaleDealsRoute: LocaleDealsRoute,
   LocaleLiveRoute: LocaleLiveRoute,
   LocalePlayMyRomRoute: LocalePlayMyRomRoute,
@@ -605,3 +626,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}
