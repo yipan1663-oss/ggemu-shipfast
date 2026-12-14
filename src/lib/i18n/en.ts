@@ -13,6 +13,7 @@ export const enMessages = {
     legal: 'Legal',
     privacyPolicy: 'Privacy Policy',
     termsOfService: 'Terms of Service',
+    contact: 'Contact Us',
     theme: 'Theme',
     language: 'Language',
     get copyright() {

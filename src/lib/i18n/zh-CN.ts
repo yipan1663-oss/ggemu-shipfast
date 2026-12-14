@@ -13,6 +13,7 @@ export const zhCnMessages = {
     legal: '法律',
     privacyPolicy: '隐私政策',
     termsOfService: '服务条款',
+    contact: '联系我们',
     theme: '主题',
     language: '语言',
     get copyright() {

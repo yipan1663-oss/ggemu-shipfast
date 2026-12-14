@@ -10,6 +10,7 @@ export type I18nMessages = {
     legal: string
     privacyPolicy: string
     termsOfService: string
+    contact: string
     theme: string
     language: string
     copyright: string

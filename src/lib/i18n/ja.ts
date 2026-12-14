@@ -13,6 +13,7 @@ export const jaMessages = {
     legal: '法的情報',
     privacyPolicy: 'プライバシーポリシー',
     termsOfService: '利用規約',
+    contact: 'お問い合わせ',
     theme: 'テーマ',
     language: '言語',
     get copyright() {
